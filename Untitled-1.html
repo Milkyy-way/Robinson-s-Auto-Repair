@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robinson’s Auto Repair | Dartmouth, MA</title>
+  <meta name="description" content="Robinson’s Auto Repair in Dartmouth, MA. Services, directions, contact info, and customer reviews." />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --card:#f9fafb;
+      --red:#d62828;
+      --red-dark:#b91c1c;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:14px;
+      --max:1100px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.55;
+    }
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ width:min(var(--max), 92vw); margin:0 auto; }
+
+    /* Top header */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:#fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 220px;
+    }
+    .logo{
+      width:42px; height:42px;
+      border-radius:12px;
+      background: var(--red);
+      color:#fff;
+      font-weight:900;
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 18px rgba(214,40,40,.18);
+      flex:0 0 auto;
+    }
+    .brand .name{
+      font-weight:900;
+      letter-spacing:.1px;
+      line-height:1.15;
+    }
+    .brand .sub{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:600;
+      margin-top:2px;
+    }
+
+    nav{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    nav a{
+      font-weight:700;
+      color:#374151;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    nav a:hover{
+      background: #f3f4f6;
+      color:#111827;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:800;
+      cursor:pointer;
+      white-space:nowrap;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); background:#f9fafb; border-color:#d1d5db; }
+    .btn.primary{
+      background: var(--red);
+      border-color: var(--red);
+      color:#fff;
+    }
+    .btn.primary:hover{ background: var(--red-dark); border-color: var(--red-dark); }
+
+    /* Hero banner */
+    .hero{
+      margin:18px 0 0;
+    }
+    .hero-banner{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      background:#000;
+      position:relative;
+      min-height: 340px;
+    }
+    .hero-banner img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      opacity:.82;
+      filter: contrast(1.03) saturate(1.02);
+      position:absolute;
+      inset:0;
+    }
+    .hero-banner:after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.18) 100%);
+    }
+    .hero-content{
+      position:relative;
+      z-index:2;
+      padding: 26px;
+      max-width: 720px;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:7px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22);
+      color:#fff;
+      font-weight:800;
+      font-size:13px;
+      backdrop-filter: blur(6px);
+    }
+    h1{
+      margin:14px 0 10px;
+      color:#fff;
+      font-size: clamp(28px, 3.6vw, 46px);
+      letter-spacing:-.6px;
+      line-height:1.05;
+    }
+    .hero-text{
+      margin:0 0 16px;
+      color: rgba(255,255,255,.9);
+      font-size: 15.5px;
+      max-width: 62ch;
+    }
+    .hero-cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.14);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.20);
+    }
+    .btn.ghost:hover{
+      background: rgba(255,255,255,.18);
+      border-color: rgba(255,255,255,.30);
+    }
+
+    /* Info cards row */
+    .info-row{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:12px;
+      margin: 14px 0 0;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+    }
+    .card b{
+      display:block;
+      font-size:14px;
+      margin-bottom:3px;
+    }
+    .card span{
+      color: var(--muted);
+      font-size:13.5px;
+    }
+    .status-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+      margin-top:8px;
+      background:#fff;
+      border:1px solid var(--line);
+      width:fit-content;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%;
+      background:#ef4444;
+      box-shadow: 0 0 0 5px rgba(239,68,68,.12);
+    }
+
+    /* Section */
+    .section{
+      padding: 26px 0;
+    }
+    .section h2{
+      margin:0 0 8px;
+      font-size: 22px;
+      letter-spacing:-.2px;
+    }
+    .lead{
+      margin:0 0 14px;
+      color: var(--muted);
+      max-width: 80ch;
+    }
+
+    /* Services */
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .svc{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.04);
+    }
+    .svc h3{ margin:0 0 6px; font-size:15px; }
+    .svc p{ margin:0; color:var(--muted); font-size:13.5px; }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    .ph{
+      border-radius: 14px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:#f3f4f6;
+      aspect-ratio: 4/3;
+      cursor:pointer;
+    }
+    .ph img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform .18s ease;
+    }
+    .ph:hover img{ transform: scale(1.06); }
+
+    /* Reviews */
+    .reviews{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:12px;
+      align-items:start;
+    }
+    .review{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.04);
+      margin-bottom:12px;
+    }
+    .r-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .who{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .avatar{
+      width:38px; height:38px;
+      border-radius: 12px;
+      background:#fee2e2;
+      border:1px solid #fecaca;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color: var(--red);
+      flex:0 0 auto;
+    }
+    .who b{ display:block; font-size:14px; }
+    .who span{ display:block; color:var(--muted); font-size:12px; margin-top:1px; }
+    .stars{
+      color:#f59e0b;
+      font-weight:900;
+      letter-spacing:1px;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .quote{
+      margin:10px 0 0;
+      color:#111827;
+      font-size: 13.7px;
+    }
+    .aside{
+      position:sticky;
+      top:84px;
+    }
+    .aside-box{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+    }
+    .aside-box h3{ margin:0 0 6px; font-size:15px; }
+    .aside-box p{ margin:0 0 12px; color:var(--muted); font-size:13.5px; }
+    .aside-box .btn{ width:100%; }
+
+    /* Map */
+    .map{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      background:#fff;
+    }
+    iframe{ width:100%; height:360px; border:0; display:block; }
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--line);
+      padding:18px 0 28px;
+      color: var(--muted);
+      font-size:13px;
+      margin-top: 8px;
+    }
+    .foot{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index: 200;
+      padding:18px;
+    }
+    .lightbox.open{ display:flex; }
+    .lb-inner{
+      width:min(980px, 96vw);
+      border-radius: 16px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid rgba(255,255,255,.15);
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      position:relative;
+    }
+    .lb-inner img{ width:100%; height:auto; display:block; }
+    .lb-close{
+      position:absolute; top:12px; right:12px;
+      width:42px; height:42px;
+      border-radius: 12px;
+      border:1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.9);
+      cursor:pointer;
+      font-weight:900;
+    }
+
+    @media (max-width: 980px){
+      nav{ display:none; }
+      .info-row{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .gallery{ grid-template-columns: repeat(2, 1fr); }
+      .reviews{ grid-template-columns: 1fr; }
+      .aside{ position:static; }
+      .hero-banner{ min-height: 300px; }
+    }
+    @media (max-width: 520px){
+      .gallery{ grid-template-columns: 1fr; }
+      .hero-content{ padding:18px; }
+    }
+  </style>
+
+  <!-- SEO: LocalBusiness schema -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"AutoRepair",
+    "name":"Robinson’s Auto Repair",
+    "telephone":"+1-508-944-5198",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"29 Morton Ave North",
+      "addressLocality":"Dartmouth",
+      "addressRegion":"MA",
+      "postalCode":"02747",
+      "addressCountry":"US"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <div class="logo">RA</div>
+        <div>
+          <div class="name">Robinson’s Auto Repair</div>
+          <div class="sub">Auto Repair • Dartmouth, MA</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#photos">Photos</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" id="btnDirections" href="#" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn primary" href="tel:+15089445198">Call (508) 944-5198</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-banner">
+        <!-- Replace hero.jpg with your best garage photo -->
+        <img src="photo4.jpg" alt="Robinson’s Auto Repair garage photo">
+
+        <div class="hero-content">
+          <div class="badge">🚗 Honest work • Done honestly</div>
+          <h1>Trusted Auto Repair in Dartmouth, MA</h1>
+          <p class="hero-text">
+            Clear communication, dependable repairs, and fair pricing.
+            From diagnostics to brakes and battery service — we’ll help you get back on the road confidently.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="tel:+15089445198">Call Now</a>
+            <a class="btn ghost" href="#services">View Services</a>
+            <a class="btn ghost" href="#reviews">Read Reviews</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="card">
+          <b>📍 Address</b>
+          <span>29 Morton Ave North, Dartmouth, MA 02747</span>
+        </div>
+
+        <div class="card">
+          <b>🕒 Hours</b>
+          <span id="hoursText">Closed · Opens 8 AM Wed</span>
+          <div class="status-pill">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Closed</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <b>📞 Phone</b>
+          <span>(508) 944-5198</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <h2>Services</h2>
+      <p class="lead">
+        Common services we provide. If you don’t see your issue listed, call us — we’ll guide you.
+      </p>
+
+      <div class="grid3">
+        <div class="svc">
+          <h3>Auto Engine Diagnostic</h3>
+          <p>Check-engine light, performance issues, and troubleshooting with clear explanations.</p>
+        </div>
+        <div class="svc">
+          <h3>Brakes</h3>
+          <p>Brake inspections, pads/rotors, noise issues, and safe stopping performance.</p>
+        </div>
+        <div class="svc">
+          <h3>Brake Service & Repair</h3>
+          <p>Complete brake service with honest recommendations and fair pricing.</p>
+        </div>
+        <div class="svc">
+          <h3>Battery</h3>
+          <p>Battery testing, replacement guidance, and starting system checks.</p>
+        </div>
+        <div class="svc">
+          <h3>Routine Maintenance</h3>
+          <p>Fluids, filters, and general upkeep to help your vehicle run longer.</p>
+        </div>
+        <div class="svc">
+          <h3>Suspension & Steering</h3>
+          <p>Clunks, vibration, pulling, or uneven tire wear — inspection and recommendations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOS -->
+    <section id="photos" class="section">
+      <h2>Photos</h2>
+      <p class="lead">Replace the image names below with your real photos.</p>
+
+      <div class="gallery" id="gallery">
+        <div class="ph" data-full="photo1.jpg"><img src="photo1.jpg" alt="Garage photo 1"></div>
+        <div class="ph" data-full="photo2.jpg"><img src="photo2.jpg" alt="Garage photo 2"></div>
+        <div class="ph" data-full="photo3.jpg"><img src="photo3.jpg" alt="Garage photo 3"></div>
+        <div class="ph" data-full="photo4.jpg"><img src="photo4.jpg" alt="Garage photo 4"></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="section">
+      <h2>Customer Reviews</h2>
+      <p class="lead">A few highlights from customer feedback.</p>
+
+      <div class="reviews">
+        <div>
+          <div class="review">
+            <div class="r-top">
+              <div class="who">
+                <div class="avatar">JD</div>
+                <div>
+                  <b>Jana Dupont</b>
+                  <span>5 months ago</span>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+            </div>
+            <p class="quote">
+              I'm extremely satisfied with Robinson’s Auto Repair. It's rare to find a mechanic who combines technical skill,
+              honest communication, and reliable service at affordable rates. Having a trustworthy mechanic “around the corner” is invaluable.
+            </p>
+          </div>
+
+          <div class="review">
+            <div class="r-top">
+              <div class="who">
+                <div class="avatar">CT</div>
+                <div>
+                  <b>Carlos Taveira</b>
+                  <span>3 months ago</span>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+            </div>
+            <p class="quote">
+              Great work around your schedule and always available if needed. Prices are very reasonable and very considerate.
+            </p>
+            <p class="quote" style="color:var(--muted); margin-top:8px;">
+              <b>Services:</b> Auto engine diagnostic, Brakes, Brake service & repair, Battery
+            </p>
+          </div>
+
+          <div class="review">
+            <div class="r-top">
+              <div class="who">
+                <div class="avatar">DP</div>
+                <div>
+                  <b>dunn paul (abe)</b>
+                  <span>a year ago</span>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+            </div>
+            <p class="quote">
+              Best garage I have been to. Honest and prices are fair. Doesn't fix what doesn't need to be fixed.
+              I won't bring my car to any other garage.
+            </p>
+          </div>
+
+          <div class="review">
+            <div class="r-top">
+              <div class="who">
+                <div class="avatar">MD</div>
+                <div>
+                  <b>Mary Dunn</b>
+                  <span>a year ago</span>
+                </div>
+              </div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+            </div>
+            <p class="quote">
+              Great customer service. Very knowledgeable in diagnosing the issue. Work is done efficiently.
+              Will keep bringing my car here!
+            </p>
+          </div>
+        </div>
+
+        <aside class="aside">
+          <div class="aside-box">
+            <h3>Need service?</h3>
+            <p>Call us for availability, pricing, and the best next step for your vehicle.</p>
+            <a class="btn primary" href="tel:+15089445198">Call (508) 944-5198</a>
+            <div style="height:10px;"></div>
+            <a class="btn" id="btnDirections2" href="#" target="_blank" rel="noopener">Get Directions</a>
+            <p style="margin-top:12px; color:var(--muted); font-size:13px;">
+              29 Morton Ave North, Dartmouth, MA 02747
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location" class="section">
+      <h2>Location</h2>
+      <p class="lead">Use the map below or click “Get Directions.”</p>
+
+      <div class="map">
+        <iframe
+          id="mapFrame"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src=""
+          title="Map: Robinson’s Auto Repair - Dartmouth, MA"></iframe>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot">
+        <div>© <span id="year"></span> Robinson’s Auto Repair</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="#services">Services</a>
+          <a class="btn" href="#reviews">Reviews</a>
+          <a class="btn primary" href="tel:+15089445198">Call</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-inner">
+      <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+      <img id="lbImg" alt="Expanded photo" />
+    </div>
+  </div>
+
+  <script>
+    // ===== Business info =====
+    const ADDRESS = "29 Morton Ave North, Dartmouth, MA 02747";
+    const HOURS = { status: "Closed", hint: "Opens 8 AM Wed" }; // you can edit later
+
+    // Directions + Map
+    const mapsQuery = encodeURIComponent(ADDRESS);
+    const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+    document.getElementById("btnDirections").href = directionsUrl;
+    document.getElementById("btnDirections2").href = directionsUrl;
+    document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
+
+    // Hours UI
+    document.getElementById("hoursText").textContent = `${HOURS.status} · ${HOURS.hint}`;
+    document.getElementById("statusText").textContent = HOURS.status;
+
+    const dot = document.getElementById("statusDot");
+    if ((HOURS.status || "").toLowerCase().includes("open")) {
+      dot.style.background = "#22c55e";
+      dot.style.boxShadow = "0 0 0 5px rgba(34,197,94,.14)";
+    }
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Gallery Lightbox
+    const gallery = document.getElementById("gallery");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbClose = document.getElementById("lbClose");
+
+    gallery.addEventListener("click", (e) => {
+      const ph = e.target.closest(".ph");
+      if (!ph) return;
+      lbImg.src = ph.getAttribute("data-full");
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    });
+
+    function closeLightbox(){
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lbImg.src = "";
+    }
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+  </script>
+</body>
+</html>
